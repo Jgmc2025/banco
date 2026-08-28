@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Consulta</title>
+    </head>
+    <body>
+        <h2>Consulta</h2>
+        <table border="1">
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>Senha</th>
+                <th>Valor</th>
+                <th>Ações</th>
+            </tr>
+            <tr th:each="u : ${usuarios}">
+                <td th:text="${u.id}"></td>
+                <td th:text="${u.nome}"></td>
+                <td th:text="${u.email}"></td>
+                <td th:text="${u.senha}"></td>
+                <td th:text="${u.valor}"></td>
+                <td>
+                    <a th:href="@{/alterardados/{id}(id=${u.id})}">Alterar</a>
+                    <a th:href="@{/deletar/{id}(id=${u.id})}">Deletar</a>
+                </td>
+            </tr>
+        </table>
+        <br>
+        <table border="1">
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Valor</th>
+            </tr>
+            <tr th:each="u : ${bancos}">
+                <td th:text="${u.id}"></td>
+                <td th:text="${u.nome}"></td>
+                <td th:text="${u.valor}"></td>
+            </tr>
+        </table>
+        <br><a href="/login">Login</a>
+        <a href="/cadastro">Cadastro</a>
+        <a href="/banco">Banco</a>
+    </body>
+</html>

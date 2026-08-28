@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Deletar Login</title>
+    </head>
+    <body>
+        <h2>Deletar Login</h2>
+        <p>Tem certeza que deseja deletar o usuário <span th:text="${usuario.nome}"></span>?</p>
+        <form th:action="@{/deletar/{id}(id=${usuario.id})}" method="POST">
+            <button type="submit">Deletar</button>
+        </form>
+    </body>
+</html>
